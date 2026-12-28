@@ -6773,20 +6773,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserDto'
-        '404':
-          description: User has no helmut cloud account
+        '401':
+          description: You're not authorized
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomError'
               examples:
-                User has no helmut cloud account:
-                  summary: User has no helmut cloud account
+                You're not authorized:
+                  summary: You're not authorized
                   value:
-                    code: 001.005.0005
-                    error: user.not.found
-                    message: User has no helmut cloud account
-                    shortMessage: User not found
+                    code: 001.001.0001
+                    error: unauthorized
+                    message: You're not authorized
+                    shortMessage: Not authorized
         '409':
           description: The HMAC supplied is incorrect. The email has been tampered with.
           content:
