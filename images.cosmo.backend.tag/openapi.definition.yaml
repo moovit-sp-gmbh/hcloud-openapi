@@ -1371,7 +1371,7 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).approvalStatus$
+                  pattern: ^namespace\.(\w{1,64})\.approvalStatus$
                 type:
                   type: string
                   enum:
@@ -1391,7 +1391,7 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).approvalStatus$
+                  pattern: ^namespace\.(\w{1,64})\.approvalStatus$
                 type:
                   type: string
                   enum:
@@ -1415,7 +1415,7 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).approvalStatus$
+                  pattern: ^namespace\.(\w{1,64})\.approvalStatus$
                 type:
                   type: string
                   enum:
@@ -1443,7 +1443,7 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).tag
+                  pattern: ^namespace\.(\w{1,64})\.tag$
                 type:
                   type: string
                   enum:
@@ -1463,7 +1463,7 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).tag
+                  pattern: ^namespace\.(\w{1,64})\.tag$
                 type:
                   type: string
                   enum:
@@ -1487,7 +1487,7 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).tag
+                  pattern: ^namespace\.(\w{1,64})\.tag$
                 type:
                   type: string
                   enum:
@@ -1515,7 +1515,8 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).metadata.(\w{1,64})
+                  pattern: >-
+                    ^namespace\.(\w{1,64})\.metadata\.([\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}\p{Sc}]+)$
                 type:
                   type: string
                   enum:
@@ -1535,7 +1536,8 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).metadata.(\w{1,64})
+                  pattern: >-
+                    ^namespace\.(\w{1,64})\.metadata\.([\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}\p{Sc}]+)$
                 type:
                   type: string
                   enum:
@@ -1559,7 +1561,8 @@ components:
             - properties:
                 key:
                   type: string
-                  pattern: ^namespace.(\w{1,64}).metadata.(\w{1,64})
+                  pattern: >-
+                    ^namespace\.(\w{1,64})\.metadata\.([\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}\p{Sc}]+)$
                 type:
                   type: string
                   enum:
@@ -1618,13 +1621,14 @@ components:
         - resolution
     namespace.<namespaceName>.approvalStatus:
       type: string
-      pattern: ^namespace.(\w{1,64}).approvalStatus$
+      pattern: ^namespace\.(\w{1,64})\.approvalStatus$
     namespace.<namespaceName>.tag:
       type: string
-      pattern: ^namespace.(\w{1,64}).tag
+      pattern: ^namespace\.(\w{1,64})\.tag$
     namespace.<namespaceName>.metadata.<key>:
       type: string
-      pattern: ^namespace.(\w{1,64}).metadata.(\w{1,64})
+      pattern: >-
+        ^namespace\.(\w{1,64})\.metadata\.([\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}\p{Sc}]+)$
     AssetSearchDto:
       type: object
       properties:
