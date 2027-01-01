@@ -1796,28 +1796,6 @@ components:
           - 385b2de208337dc792b65f38
           - 97ab2de208337dc792b65f11
         organizationId: 563b2de208337dc792b65dc2
-    UserTotpDto:
-      type: object
-      properties:
-        email:
-          type: string
-          format: email
-          description: Email of the user
-          example: hmc@helmut.cloud
-        token:
-          type: string
-          minLength: 6
-          maxLength: 6
-          pattern: ^\d{6}$
-          description: Token to match against a TOTP secret if 2FA is enabled
-          example: '467932'
-      required:
-        - email
-        - token
-      description: Payload for verifying a TOTP token during 2FA authentication
-      example:
-        email: hmc@helmut.cloud
-        token: '467932'
     UserTotpRecoverCodeDto:
       type: object
       properties:
@@ -5449,12 +5427,16 @@ paths:
   /v1/org/{orgName}/settings/domains:
     get:
       security:
-        - bearerAuth: []
-        - basicAuth: []
-        - patAuth: []
+        - bearerAuth:
+            - idp:organization:admin
+        - basicAuth:
+            - idp:organization:admin
+        - patAuth:
+            - idp:organization:admin
       description: |-
 
         Required role: ADMIN
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Get all domains associated with an organization
       tags:
         - Organization.Settings.Domains
@@ -5568,9 +5550,10 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            This operation is disabled for user organizations | You have not
-            enough rights to access/manipulate this resource | Your role does
-            not have the required permission
+            Required scopes ['idp:organization:admin'] not included in
+            authorization | This operation is disabled for user organizations |
+            You have not enough rights to access/manipulate this resource | Your
+            role does not have the required permission
           content:
             application/json:
               schema:
@@ -5587,6 +5570,17 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
+                Required scopes ['idp:organization:admin'] not included in authorization:
+                  summary: >-
+                    Required scopes ['idp:organization:admin'] not included in
+                    authorization
+                  value:
+                    code: 001.001.0004
+                    error: insufficient.rights
+                    message: >-
+                      You have not enough rights to access/manipulate this
+                      resource
+                    shortMessage: Insufficient rights
                 This operation is disabled for user organizations:
                   summary: This operation is disabled for user organizations
                   value:
@@ -5642,15 +5636,20 @@ paths:
                     shortMessage: Internal server error
     post:
       security:
-        - bearerAuth: []
-        - basicAuth: []
-        - patAuth: []
+        - bearerAuth:
+            - idp:organization:admin
+        - basicAuth:
+            - idp:organization:admin
+        - patAuth:
+            - idp:organization:admin
       description: >-
         The single sign-on configuration ('sso') can be sent right away, it is
         only used for login once the domain is verified.
 
 
         Required role: ADMIN
+
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Creates a new domain for an organization
       tags:
         - Organization.Settings.Domains
@@ -5777,11 +5776,12 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            This operation is disabled for user organizations | You have not
-            enough rights to access/manipulate this resource | Your role does
-            not have the required permission | You have exceeded the assigned
-            quota for this action. | The specified license is not assigned to
-            this organization.
+            Required scopes ['idp:organization:admin'] not included in
+            authorization | This operation is disabled for user organizations |
+            You have not enough rights to access/manipulate this resource | Your
+            role does not have the required permission | You have exceeded the
+            assigned quota for this action. | The specified license is not
+            assigned to this organization.
           content:
             application/json:
               schema:
@@ -5798,6 +5798,17 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
+                Required scopes ['idp:organization:admin'] not included in authorization:
+                  summary: >-
+                    Required scopes ['idp:organization:admin'] not included in
+                    authorization
+                  value:
+                    code: 001.001.0004
+                    error: insufficient.rights
+                    message: >-
+                      You have not enough rights to access/manipulate this
+                      resource
+                    shortMessage: Insufficient rights
                 This operation is disabled for user organizations:
                   summary: This operation is disabled for user organizations
                   value:
@@ -5915,12 +5926,16 @@ paths:
   /v1/org/{orgName}/settings/domains/{domainName}/verify:
     patch:
       security:
-        - bearerAuth: []
-        - basicAuth: []
-        - patAuth: []
+        - bearerAuth:
+            - idp:organization:admin
+        - basicAuth:
+            - idp:organization:admin
+        - patAuth:
+            - idp:organization:admin
       description: |-
 
         Required role: ADMIN
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Verifies a domain for an organization
       tags:
         - Organization.Settings.Domains
@@ -6049,9 +6064,10 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            This operation is disabled for user organizations | You have not
-            enough rights to access/manipulate this resource | Your role does
-            not have the required permission
+            Required scopes ['idp:organization:admin'] not included in
+            authorization | This operation is disabled for user organizations |
+            You have not enough rights to access/manipulate this resource | Your
+            role does not have the required permission
           content:
             application/json:
               schema:
@@ -6068,6 +6084,17 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
+                Required scopes ['idp:organization:admin'] not included in authorization:
+                  summary: >-
+                    Required scopes ['idp:organization:admin'] not included in
+                    authorization
+                  value:
+                    code: 001.001.0004
+                    error: insufficient.rights
+                    message: >-
+                      You have not enough rights to access/manipulate this
+                      resource
+                    shortMessage: Insufficient rights
                 This operation is disabled for user organizations:
                   summary: This operation is disabled for user organizations
                   value:
@@ -6202,9 +6229,12 @@ paths:
   /v1/org/{orgName}/settings/domains/{domainName}:
     patch:
       security:
-        - bearerAuth: []
-        - basicAuth: []
-        - patAuth: []
+        - bearerAuth:
+            - idp:organization:admin
+        - basicAuth:
+            - idp:organization:admin
+        - patAuth:
+            - idp:organization:admin
       description: >-
         The renamed domain is no longer verified and has to be verified again
         with the same uuid.
@@ -6217,6 +6247,8 @@ paths:
 
 
         Required role: ADMIN
+
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Renames a domain and/or changes its single sign-on configuration
       tags:
         - Organization.Settings.Domains
@@ -6358,9 +6390,10 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            This operation is disabled for user organizations | You have not
-            enough rights to access/manipulate this resource | Your role does
-            not have the required permission
+            Required scopes ['idp:organization:admin'] not included in
+            authorization | This operation is disabled for user organizations |
+            You have not enough rights to access/manipulate this resource | Your
+            role does not have the required permission
           content:
             application/json:
               schema:
@@ -6377,6 +6410,17 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
+                Required scopes ['idp:organization:admin'] not included in authorization:
+                  summary: >-
+                    Required scopes ['idp:organization:admin'] not included in
+                    authorization
+                  value:
+                    code: 001.001.0004
+                    error: insufficient.rights
+                    message: >-
+                      You have not enough rights to access/manipulate this
+                      resource
+                    shortMessage: Insufficient rights
                 This operation is disabled for user organizations:
                   summary: This operation is disabled for user organizations
                   value:
@@ -6470,12 +6514,16 @@ paths:
                     shortMessage: Internal server error
     delete:
       security:
-        - bearerAuth: []
-        - basicAuth: []
-        - patAuth: []
+        - bearerAuth:
+            - idp:organization:admin
+        - basicAuth:
+            - idp:organization:admin
+        - patAuth:
+            - idp:organization:admin
       description: |-
 
         Required role: ADMIN
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Deletes a domain for an organization
       tags:
         - Organization.Settings.Domains
@@ -6600,9 +6648,10 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            This operation is disabled for user organizations | You have not
-            enough rights to access/manipulate this resource | Your role does
-            not have the required permission
+            Required scopes ['idp:organization:admin'] not included in
+            authorization | This operation is disabled for user organizations |
+            You have not enough rights to access/manipulate this resource | Your
+            role does not have the required permission
           content:
             application/json:
               schema:
@@ -6619,6 +6668,17 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
+                Required scopes ['idp:organization:admin'] not included in authorization:
+                  summary: >-
+                    Required scopes ['idp:organization:admin'] not included in
+                    authorization
+                  value:
+                    code: 001.001.0004
+                    error: insufficient.rights
+                    message: >-
+                      You have not enough rights to access/manipulate this
+                      resource
+                    shortMessage: Insufficient rights
                 This operation is disabled for user organizations:
                   summary: This operation is disabled for user organizations
                   value:
@@ -7423,34 +7483,6 @@ paths:
                     error: totp.verification.failed
                     message: Failed to verify the given 2FA (TOTP) token
                     shortMessage: 2FA token verification failed
-        '500':
-          description: something went wrong
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CustomError'
-              examples:
-                something went wrong:
-                  summary: something went wrong
-                  value:
-                    code: 001.000.0002
-                    error: internal.server.error
-                    message: something went wrong
-                    shortMessage: Internal server error
-  /v1/login/verify/totp:
-    post:
-      summary: Endpoint to validate user totp
-      tags:
-        - Login
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/UserTotpDto'
-      responses:
-        '204':
-          description: If either totp is valid or user has totp not enabled
         '500':
           description: something went wrong
           content:
@@ -9239,14 +9271,17 @@ paths:
   /v1/login/oauth/info:
     get:
       security:
-        - bearerAuth: []
-        - basicAuth: []
-        - patAuth: []
+        - bearerAuth:
+            - hcloud:full
+        - basicAuth:
+            - hcloud:full
+        - patAuth:
+            - hcloud:full
       description: >-
         This endpoint servers as a pseudo **authorize endpoint**. It will return
         an error if the user has not given permission to it yet or it will
         redirect like the **authorize endpoint** if the user has already
-        consented to the scopes specified
+        consented to the scopes specified. Required scopes: HCLOUD_FULL
       summary: OAuth Preflight Info Endpoint
       tags:
         - Login.OAuth
@@ -9465,7 +9500,9 @@ paths:
                     message: The user has not consented to the specified scopes
                     shortMessage: Consent not given
         '403':
-          description: Basic Auth has been disabled as 2FA is enabled for this account
+          description: >-
+            Basic Auth has been disabled as 2FA is enabled for this account |
+            Required scopes ['hcloud:full'] not included in authorization
           content:
             application/json:
               schema:
@@ -9482,6 +9519,17 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
+                Required scopes ['hcloud:full'] not included in authorization:
+                  summary: >-
+                    Required scopes ['hcloud:full'] not included in
+                    authorization
+                  value:
+                    code: 001.001.0004
+                    error: insufficient.rights
+                    message: >-
+                      You have not enough rights to access/manipulate this
+                      resource
+                    shortMessage: Insufficient rights
         '404':
           description: OAuthApp does not exist
           content:
@@ -9513,9 +9561,15 @@ paths:
   /v1/login/oauth/app/{clientId}:
     get:
       security:
-        - bearerAuth: []
-        - basicAuth: []
-        - patAuth: []
+        - bearerAuth:
+            - idp:user:read
+        - basicAuth:
+            - idp:user:read
+        - patAuth:
+            - idp:user:read
+      description: |-
+
+        Required scopes: IDP_USER_READ
       summary: OAuth App public info by clientId
       tags:
         - Login.OAuth
@@ -9609,7 +9663,9 @@ paths:
                     message: Your session expired
                     shortMessage: Session expired
         '403':
-          description: Basic Auth has been disabled as 2FA is enabled for this account
+          description: >-
+            Basic Auth has been disabled as 2FA is enabled for this account |
+            Required scopes ['idp:user:read'] not included in authorization
           content:
             application/json:
               schema:
@@ -9626,6 +9682,17 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
+                Required scopes ['idp:user:read'] not included in authorization:
+                  summary: >-
+                    Required scopes ['idp:user:read'] not included in
+                    authorization
+                  value:
+                    code: 001.001.0004
+                    error: insufficient.rights
+                    message: >-
+                      You have not enough rights to access/manipulate this
+                      resource
+                    shortMessage: Insufficient rights
         '404':
           description: OAuthApp does not exist
           content:
@@ -11368,15 +11435,15 @@ paths:
     patch:
       security:
         - bearerAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - basicAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - patAuth:
-            - idp:organization:write
+            - idp:organization:admin
       description: |-
 
         Required role: ADMIN
-        Required scopes: IDP_ORGANIZATION_WRITE
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Patch an organization member's role in the Organization
       tags:
         - Organization.Members
@@ -11527,7 +11594,7 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            Required scopes ['idp:organization:write'] not included in
+            Required scopes ['idp:organization:admin'] not included in
             authorization | This operation is disabled for user organizations |
             You have not enough rights to access/manipulate this resource | Your
             role does not have the required permission | Your role does not have
@@ -11548,9 +11615,9 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
-                Required scopes ['idp:organization:write'] not included in authorization:
+                Required scopes ['idp:organization:admin'] not included in authorization:
                   summary: >-
-                    Required scopes ['idp:organization:write'] not included in
+                    Required scopes ['idp:organization:admin'] not included in
                     authorization
                   value:
                     code: 001.001.0004
@@ -12847,15 +12914,15 @@ paths:
     post:
       security:
         - bearerAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - basicAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - patAuth:
-            - idp:organization:write
+            - idp:organization:admin
       description: |-
 
         Required role: ADMIN
-        Required scopes: IDP_ORGANIZATION_WRITE
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Invite a member to an organization
       tags:
         - Organization.Members.Invitations
@@ -12982,7 +13049,7 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            Required scopes ['idp:organization:write'] not included in
+            Required scopes ['idp:organization:admin'] not included in
             authorization | This operation is disabled for user organizations |
             You have not enough rights to access/manipulate this resource | Your
             role does not have the required permission | You have exceeded the
@@ -13005,9 +13072,9 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
-                Required scopes ['idp:organization:write'] not included in authorization:
+                Required scopes ['idp:organization:admin'] not included in authorization:
                   summary: >-
-                    Required scopes ['idp:organization:write'] not included in
+                    Required scopes ['idp:organization:admin'] not included in
                     authorization
                   value:
                     code: 001.001.0004
@@ -13130,15 +13197,15 @@ paths:
     post:
       security:
         - bearerAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - basicAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - patAuth:
-            - idp:organization:write
+            - idp:organization:admin
       description: |-
         Sends invitations to a list of users to join the specified organization
         Required role: ADMIN
-        Required scopes: IDP_ORGANIZATION_WRITE
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Invite multiple members to an organization
       tags:
         - Organization.Members.Invitations
@@ -13256,7 +13323,7 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            Required scopes ['idp:organization:write'] not included in
+            Required scopes ['idp:organization:admin'] not included in
             authorization | This operation is disabled for user organizations |
             You have not enough rights to access/manipulate this resource | Your
             role does not have the required permission | You have exceeded the
@@ -13278,9 +13345,9 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
-                Required scopes ['idp:organization:write'] not included in authorization:
+                Required scopes ['idp:organization:admin'] not included in authorization:
                   summary: >-
-                    Required scopes ['idp:organization:write'] not included in
+                    Required scopes ['idp:organization:admin'] not included in
                     authorization
                   value:
                     code: 001.001.0004
@@ -17936,14 +18003,14 @@ paths:
     post:
       security:
         - bearerAuth:
-            - idp:user:write
+            - hcloud:full
         - basicAuth:
-            - idp:user:write
+            - hcloud:full
         - patAuth:
-            - idp:user:write
+            - hcloud:full
       description: |-
 
-        Required scopes: IDP_USER_WRITE
+        Required scopes: HCLOUD_FULL
       summary: >-
         Create WebAuthn registration options to set up a new passkey for the
         authenticated user
@@ -18018,7 +18085,7 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            Required scopes ['idp:user:write'] not included in authorization |
+            Required scopes ['hcloud:full'] not included in authorization |
             Failed to verify the given passkey response
           content:
             application/json:
@@ -18036,9 +18103,9 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
-                Required scopes ['idp:user:write'] not included in authorization:
+                Required scopes ['hcloud:full'] not included in authorization:
                   summary: >-
-                    Required scopes ['idp:user:write'] not included in
+                    Required scopes ['hcloud:full'] not included in
                     authorization
                   value:
                     code: 001.001.0004
@@ -18086,14 +18153,14 @@ paths:
     post:
       security:
         - bearerAuth:
-            - idp:user:write
+            - hcloud:full
         - basicAuth:
-            - idp:user:write
+            - hcloud:full
         - patAuth:
-            - idp:user:write
+            - hcloud:full
       description: |-
 
-        Required scopes: IDP_USER_WRITE
+        Required scopes: HCLOUD_FULL
       summary: Verify a WebAuthn registration response and persist the new passkey
       tags:
         - User.Settings.Passkey
@@ -18172,7 +18239,7 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            Required scopes ['idp:user:write'] not included in authorization |
+            Required scopes ['hcloud:full'] not included in authorization |
             Failed to verify the given passkey response
           content:
             application/json:
@@ -18190,9 +18257,9 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
-                Required scopes ['idp:user:write'] not included in authorization:
+                Required scopes ['hcloud:full'] not included in authorization:
                   summary: >-
-                    Required scopes ['idp:user:write'] not included in
+                    Required scopes ['hcloud:full'] not included in
                     authorization
                   value:
                     code: 001.001.0004
@@ -18703,7 +18770,9 @@ paths:
         '204':
           description: No content
         '400':
-          description: Failed to validate 'query' parameter 'validationCode'
+          description: >-
+            Failed to validate 'query' parameter 'validationCode' | This name is
+            reserved. Please choose another name.
           content:
             application/json:
               schema:
@@ -18721,6 +18790,13 @@ paths:
                       Failed to validate 'query' parameter 'validationCode' -
                       {error}
                     shortMessage: Invalid parameter
+                This name is reserved. Please choose another name.:
+                  summary: This name is reserved. Please choose another name.
+                  value:
+                    code: 001.005.0008
+                    error: user.name.reserved
+                    message: This name is reserved. Please choose another name.
+                    shortMessage: This name is reserved, please choose another one
         '403':
           description: >-
             The given verification code was invalid | User's email is not
@@ -18921,15 +18997,15 @@ paths:
     post:
       security:
         - bearerAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - basicAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - patAuth:
-            - idp:organization:write
+            - idp:organization:admin
       description: |-
 
         Required organization role: ADMIN
-        Required scopes: IDP_ORGANIZATION_WRITE
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Create a new service account
       tags:
         - Organization.Service Accounts
@@ -19063,7 +19139,7 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            Required scopes ['idp:organization:write'] not included in
+            Required scopes ['idp:organization:admin'] not included in
             authorization | This operation is disabled for user organizations |
             You have not enough rights to access/manipulate this resource | Your
             role does not have the required permission | You have exceeded the
@@ -19085,9 +19161,9 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
-                Required scopes ['idp:organization:write'] not included in authorization:
+                Required scopes ['idp:organization:admin'] not included in authorization:
                   summary: >-
-                    Required scopes ['idp:organization:write'] not included in
+                    Required scopes ['idp:organization:admin'] not included in
                     authorization
                   value:
                     code: 001.001.0004
@@ -19688,15 +19764,15 @@ paths:
     patch:
       security:
         - bearerAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - basicAuth:
-            - idp:organization:write
+            - idp:organization:admin
         - patAuth:
-            - idp:organization:write
+            - idp:organization:admin
       description: |-
 
         Required organization role: ADMIN
-        Required scopes: IDP_ORGANIZATION_WRITE
+        Required scopes: IDP_ORGANIZATION_ADMIN
       summary: Regenerate a service account's access token
       tags:
         - Organization.Service Accounts
@@ -19831,7 +19907,7 @@ paths:
         '403':
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
-            Required scopes ['idp:organization:write'] not included in
+            Required scopes ['idp:organization:admin'] not included in
             authorization | This operation is disabled for user organizations |
             You have not enough rights to access/manipulate this resource | Your
             role does not have the required permission
@@ -19851,9 +19927,9 @@ paths:
                       Basic Auth has been disabled as 2FA is enabled for this
                       account
                     shortMessage: Basic auth disabled due to 2FA
-                Required scopes ['idp:organization:write'] not included in authorization:
+                Required scopes ['idp:organization:admin'] not included in authorization:
                   summary: >-
-                    Required scopes ['idp:organization:write'] not included in
+                    Required scopes ['idp:organization:admin'] not included in
                     authorization
                   value:
                     code: 001.001.0004
@@ -21036,9 +21112,12 @@ paths:
             - idp:user:write
         - patAuth:
             - idp:user:write
-      description: |-
+      description: >-
 
-        Required scopes: IDP_USER_WRITE
+        Required scopes: IDP_USER_WRITE, for the email or the password
+        HCLOUD_FULL
+
+        The email is accepted only unchanged
       summary: >-
         Update individual field(s) of a user object inclusive password for
         current request user
@@ -21057,6 +21136,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserDto'
+        '400':
+          description: This name is reserved. Please choose another name.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomError'
+              examples:
+                This name is reserved. Please choose another name.:
+                  summary: This name is reserved. Please choose another name.
+                  value:
+                    code: 001.005.0008
+                    error: user.name.reserved
+                    message: This name is reserved. Please choose another name.
+                    shortMessage: This name is reserved, please choose another one
         '401':
           description: >-
             You're not authorized | Expected an authentication token that has
@@ -21120,7 +21213,8 @@ paths:
           description: >-
             Basic Auth has been disabled as 2FA is enabled for this account |
             Required scopes ['idp:user:write'] not included in authorization |
-            User's email is not allowed in helmut cloud
+            The change of the email address is not possible at the moment.
+            Please write to the support of helmut.cloud.
           content:
             application/json:
               schema:
@@ -21148,13 +21242,19 @@ paths:
                       You have not enough rights to access/manipulate this
                       resource
                     shortMessage: Insufficient rights
-                User's email is not allowed in helmut cloud:
-                  summary: User's email is not allowed in helmut cloud
+                The change of the email address is not possible at the moment. Please write to the support of helmut.cloud.:
+                  summary: >-
+                    The change of the email address is not possible at the
+                    moment. Please write to the support of helmut.cloud.
                   value:
-                    code: 001.005.0004
-                    error: user.email.not.allowed
-                    message: User's email is not allowed in helmut cloud
-                    shortMessage: User email not allowed
+                    code: 001.005.0009
+                    error: user.email.change.not.possible
+                    message: >-
+                      The change of the email address is not possible at the
+                      moment. Please write to the support of helmut.cloud.
+                    shortMessage: >-
+                      The change of the email address is not possible at the
+                      moment, please write to the support
         '404':
           description: User has no helmut cloud account | Organization not found
           content:
